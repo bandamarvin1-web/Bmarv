@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marvin Banda — Tax Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:      #f7f2ea;
+  --cream-dark: #ede6d8;
+  --parchment:  #e8dfc9;
+  --linen:      #d9ccb4;
+  --bronze:     #a0703a;
+  --bronze-light:#c49060;
+  --bronze-pale: rgba(160,112,58,0.12);
+  --terra:      #8c4a2f;
+  --terra-light: #b06040;
+  --ink:        #1c1410;
+  --ink-mid:    #3a2e24;
+  --ink-light:  #5a4a3a;
+  --text-dim:   rgba(28,20,16,0.42);
+  --text-mid:   rgba(28,20,16,0.66);
+  --rule:       rgba(160,112,58,0.18);
+  --rule-dark:  rgba(160,112,58,0.32);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:'Jost',sans-serif;overflow-x:hidden;}
+
+/* subtle paper grain */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+  opacity:.6;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 72px;height:68px;
+  background:rgba(247,242,234,0.94);
+  border-bottom:1px solid var(--rule);
+  backdrop-filter:blur(20px);}
+.nav-wordmark{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;letter-spacing:6px;color:var(--ink);text-decoration:none;text-transform:uppercase;}
+.nav-wordmark span{color:var(--bronze);}
+.nav-links{display:flex;gap:44px;list-style:none;align-items:center;}
+.nav-links a{font-size:9px;font-weight:400;letter-spacing:3.5px;text-transform:uppercase;color:var(--text-dim);text-decoration:none;transition:.2s;}
+.nav-links a:hover{color:var(--bronze);}
+.nav-right{display:flex;align-items:center;gap:28px;}
+.nav-avail{display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--terra);}
+.nav-dot{width:5px;height:5px;background:var(--terra);border-radius:50%;animation:pulse 2.5s infinite;}
+.nav-cv{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--bronze);text-decoration:none;padding-bottom:2px;border-bottom:1px solid var(--bronze);transition:.2s;display:flex;align-items:center;gap:8px;}
+.nav-cv:hover{color:var(--terra);border-color:var(--terra);}
+.nav-cv svg{width:10px;height:10px;}
+
+/* ── HERO ── */
+.hero{margin-top:68px;display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 68px);}
+
+.hero-left{padding:80px 72px;display:flex;flex-direction:column;justify-content:space-between;background:var(--cream);position:relative;}
+.hero-left::after{content:'';position:absolute;top:0;right:0;width:1px;height:100%;background:var(--rule);}
+
+.hero-overline{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--bronze);font-weight:400;margin-bottom:60px;display:flex;align-items:center;gap:14px;opacity:0;animation:fadeIn .8s .1s forwards;}
+.hero-overline::before{content:'';width:28px;height:1px;background:var(--bronze);}
+
+.hero-name-block{opacity:0;animation:fadeIn .9s .25s forwards;}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(64px,7vw,108px);font-weight:300;line-height:.92;color:var(--ink);letter-spacing:-1px;}
+.hero-name em{font-style:italic;color:var(--bronze);display:block;}
+.hero-rule-line{width:64px;height:1px;background:var(--bronze);margin:28px 0;}
+.hero-title{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--text-mid);font-weight:400;}
+
+.hero-desc{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;line-height:1.75;color:var(--text-mid);max-width:380px;margin:40px 0;font-style:italic;opacity:0;animation:fadeIn .9s .45s forwards;}
+
+.hero-actions{display:flex;gap:20px;align-items:center;opacity:0;animation:fadeIn .9s .6s forwards;}
+.btn-bronze{padding:14px 32px;background:var(--bronze);color:var(--cream);font-size:9px;font-weight:400;letter-spacing:3.5px;text-transform:uppercase;text-decoration:none;transition:.3s;display:flex;align-items:center;gap:10px;}
+.btn-bronze:hover{background:var(--terra);transform:translateY(-1px);}
+.btn-ghost{font-size:9px;font-weight:400;letter-spacing:3px;text-transform:uppercase;color:var(--ink-light);text-decoration:none;display:flex;align-items:center;gap:8px;transition:.2s;padding-bottom:2px;border-bottom:1px solid transparent;}
+.btn-ghost:hover{color:var(--bronze);border-bottom-color:var(--bronze);}
+.btn-bronze svg,.btn-ghost svg{width:11px;height:11px;}
+
+.hero-footer-meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-top:1px solid var(--rule);padding-top:32px;opacity:0;animation:fadeIn .9s .75s forwards;}
+.hf-item{padding-right:24px;}
+.hf-item+.hf-item{padding-left:24px;border-left:1px solid var(--rule);}
+.hf-label{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--bronze);opacity:.7;margin-bottom:5px;}
+.hf-val{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:400;color:var(--ink);}
+
+/* Hero right — full bleed photo */
+.hero-right{position:relative;overflow:hidden;background:var(--parchment);}
+.hero-photo{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;filter:sepia(.08) contrast(1.04) brightness(.98);}
+.hero-photo-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(28,20,16,.55) 0%,transparent 50%);}
+.hero-photo-caption{position:absolute;bottom:40px;left:40px;right:40px;}
+.hero-cap-stat{font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:300;color:var(--cream);line-height:1;}
+.hero-cap-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(247,242,234,.6);margin-top:4px;}
+.hero-badge{position:absolute;top:36px;right:36px;background:var(--bronze);padding:14px 18px;text-align:center;}
+.hero-badge-val{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;color:var(--cream);letter-spacing:1px;}
+.hero-badge-label{font-size:7px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(247,242,234,.75);margin-top:2px;}
+.hero-photo-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(160deg,var(--parchment),var(--linen));}
+.hero-photo-placeholder svg{opacity:.2;}
+.hero-photo-placeholder span{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--bronze);opacity:.5;}
+
+/* ── SECTION PRIMITIVES ── */
+.s{padding:100px 72px;}
+.s.tinted{background:var(--cream-dark);}
+.s.dark{background:var(--ink);color:var(--cream);}
+.eyebrow{font-size:8px;letter-spacing:5px;text-transform:uppercase;color:var(--bronze);font-weight:400;margin-bottom:14px;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,4.5vw,66px);font-weight:300;line-height:1.05;color:var(--ink);}
+.section-title em{font-style:italic;color:var(--bronze);}
+.s.dark .section-title{color:var(--cream);}
+.hr{height:1px;background:var(--rule);margin:0;}
+.hr.bronze{background:var(--rule-dark);}
+
+/* ── CREDENTIALS STRIP ── */
+.cred-strip{background:var(--ink);padding:0 72px;display:flex;border-bottom:1px solid rgba(160,112,58,.15);}
+.cred-cell{flex:1;padding:24px 0;border-right:1px solid rgba(160,112,58,.12);padding-right:36px;padding-left:0;}
+.cred-cell+.cred-cell{padding-left:36px;}
+.cred-cell:last-child{border-right:none;}
+.cred-cell-label{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--bronze);opacity:.6;margin-bottom:5px;}
+.cred-cell-val{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;color:var(--cream);}
+
+/* ── TRUSTED ── */
+.trusted-strip{padding:32px 72px;background:var(--cream-dark);display:flex;align-items:center;gap:0;border-bottom:1px solid var(--rule);}
+.trusted-lbl{font-size:8px;letter-spacing:4px;text-transform:uppercase;color:var(--text-dim);white-space:nowrap;padding-right:48px;border-right:1px solid var(--rule);flex-shrink:0;}
+.trusted-names{display:flex;flex:1;}
+.tname{flex:1;text-align:center;font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:300;letter-spacing:1px;color:var(--text-dim);transition:.3s;padding:0 20px;border-right:1px solid var(--rule);cursor:default;}
+.tname:last-child{border-right:none;}
+.tname:hover{color:var(--bronze);}
+.tname img{height:28px;object-fit:contain;opacity:.4;filter:sepia(1) brightness(.5);transition:.3s;}
+.tname:hover img{opacity:.7;}
+
+/* ── WHY HIRE ME ── */
+.why-layout{display:grid;grid-template-columns:280px 1fr;gap:96px;align-items:start;}
+.why-sticky{position:sticky;top:96px;}
+.why-intro{font-size:13px;line-height:1.9;color:var(--text-mid);font-weight:300;margin-top:18px;font-family:'Cormorant Garamond',serif;font-style:italic;}
+.why-cards{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);}
+.why-card{background:var(--cream);padding:40px 34px;transition:.3s;}
+.why-card:hover{background:var(--cream-dark);}
+.why-num{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:300;color:var(--rule-dark);line-height:1;margin-bottom:20px;}
+.why-card-title{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink);font-weight:500;margin-bottom:12px;}
+.why-card-body{font-size:13px;line-height:1.85;color:var(--text-mid);font-weight:300;}
+.why-card-body strong{color:var(--bronze);font-weight:500;}
+
+/* ── ABOUT ── */
+.about-layout{display:grid;grid-template-columns:3fr 2fr;gap:80px;}
+.about-body{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;line-height:1.75;color:var(--ink-mid);margin-bottom:44px;}
+.about-body strong{font-weight:600;color:var(--ink);}
+.about-stats{display:flex;gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+.astat{flex:1;padding:28px 0;text-align:center;border-right:1px solid var(--rule);}
+.astat:last-child{border-right:none;}
+.astat-num{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;color:var(--bronze);}
+.astat-lbl{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--text-dim);margin-top:4px;}
+.exp-tags-wrap{margin-top:44px;}
+.exp-tags-title{font-size:8px;letter-spacing:4px;text-transform:uppercase;color:var(--bronze);margin-bottom:16px;}
+.exp-tags{display:flex;flex-direction:column;gap:1px;}
+.etag{padding:14px 20px;background:var(--cream-dark);font-size:11px;letter-spacing:.5px;color:var(--text-mid);transition:.3s;display:flex;align-items:center;justify-content:space-between;font-weight:300;}
+.etag::after{content:'→';color:var(--bronze);opacity:0;transition:.2s;font-size:12px;}
+.etag:hover{background:var(--parchment);color:var(--ink);}
+.etag:hover::after{opacity:1;}
+
+/* ── CERTIFICATIONS ── */
+.cert-header-row{display:grid;grid-template-columns:1fr 2fr;gap:80px;margin-bottom:56px;align-items:end;}
+.cert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);}
+.cert-card{background:var(--cream);padding:32px 26px;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s,background .3s;}
+.cert-card.visible{opacity:1;transform:translateY(0);}
+.cert-card:hover{background:var(--cream-dark);}
+.cert-card-icon{font-size:22px;margin-bottom:16px;opacity:.8;}
+.cert-card-name{font-size:12px;font-weight:500;color:var(--ink);margin-bottom:5px;letter-spacing:.3px;}
+.cert-card-org{font-size:10px;color:var(--bronze);opacity:.8;margin-bottom:6px;font-style:italic;}
+.cert-card-year{font-size:9px;color:var(--text-dim);letter-spacing:2px;}
+
+/* ── EXPERIENCE ── */
+.exp-list{}
+.exp-item{display:grid;grid-template-columns:200px 1fr;gap:64px;padding:48px 0;border-bottom:1px solid var(--rule);opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s;}
+.exp-item.visible{opacity:1;transform:translateY(0);}
+.exp-left-col{}
+.exp-period{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--bronze);margin-bottom:10px;font-weight:400;}
+.exp-company{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--ink);margin-bottom:3px;}
+.exp-loc{font-size:10px;color:var(--text-dim);letter-spacing:.5px;}
+.exp-right-col{}
+.exp-role{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--ink);line-height:1.1;margin-bottom:14px;}
+.exp-desc{font-size:13px;line-height:1.9;color:var(--text-mid);font-weight:300;max-width:540px;}
+
+/* ── ACHIEVEMENTS ── */
+.achieve-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--rule);}
+.achieve-card{background:var(--cream);padding:44px 36px;position:relative;opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s,background .3s;}
+.achieve-card.visible{opacity:1;transform:translateY(0);}
+.achieve-card:hover{background:var(--cream-dark);}
+.achieve-card:first-child{background:var(--bronze);grid-column:span 2;}
+.achieve-card:first-child:hover{background:var(--terra);}
+.achieve-card:first-child .achieve-num{color:var(--cream);}
+.achieve-card:first-child .achieve-title{color:var(--cream);}
+.achieve-card:first-child .achieve-body{color:rgba(247,242,234,.75);}
+.achieve-num{font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;color:var(--bronze);line-height:1;margin-bottom:12px;}
+.achieve-card:first-child .achieve-num{font-size:96px;}
+.achieve-title{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--ink);font-weight:500;margin-bottom:10px;}
+.achieve-body{font-size:13px;line-height:1.8;color:var(--text-mid);font-weight:300;}
+
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px;}
+.testi-card{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s;}
+.testi-card.visible{opacity:1;transform:translateY(0);}
+.testi-mark{font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;color:var(--bronze);opacity:.3;line-height:.8;margin-bottom:12px;}
+.testi-quote{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;font-weight:300;line-height:1.75;color:var(--ink-mid);margin-bottom:28px;}
+.testi-line{width:24px;height:1px;background:var(--bronze);margin-bottom:16px;}
+.testi-name{font-size:11px;font-weight:500;letter-spacing:1px;color:var(--ink);margin-bottom:3px;}
+.testi-role{font-size:10px;color:var(--bronze);opacity:.75;font-style:italic;}
+.testi-ref{font-size:9px;color:var(--text-dim);margin-top:16px;letter-spacing:.5px;}
+
+/* ── CONTACT ── */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:580px;}
+.contact-left{background:var(--ink);padding:80px 72px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;}
+.contact-left::before{content:'MB';position:absolute;right:-20px;bottom:-60px;font-family:'Cormorant Garamond',serif;font-size:260px;font-weight:300;color:transparent;-webkit-text-stroke:1px rgba(160,112,58,.06);pointer-events:none;user-select:none;}
+.contact-heading{font-family:'Cormorant Garamond',serif;font-size:clamp(46px,5vw,74px);font-weight:300;line-height:1.0;color:var(--cream);margin-bottom:14px;}
+.contact-heading em{font-style:italic;color:var(--bronze);}
+.contact-sub{font-size:13px;line-height:1.85;color:rgba(247,242,234,.55);font-weight:300;max-width:360px;margin-bottom:44px;}
+.cli{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid rgba(160,112,58,.14);text-decoration:none;color:var(--cream);transition:.25s;gap:16px;}
+.cli:last-child{border-bottom:none;}
+.cli:hover{padding-left:10px;}
+.cli-lbl{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--bronze);opacity:.65;display:block;margin-bottom:3px;}
+.cli-val{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;color:var(--cream);}
+.cli-arr{color:var(--bronze);opacity:0;transition:.25s;font-size:16px;flex-shrink:0;}
+.cli:hover .cli-arr{opacity:1;}
+
+.contact-right{background:var(--cream-dark);padding:80px 64px;border-left:1px solid var(--rule);}
+.form-eyebrow{font-size:8px;letter-spacing:4px;text-transform:uppercase;color:var(--bronze);margin-bottom:32px;opacity:.8;}
+.contact-form{display:flex;flex-direction:column;gap:16px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{display:flex;flex-direction:column;gap:7px;}
+.form-label{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--bronze);opacity:.7;}
+.form-input,.form-textarea{background:var(--cream);border:1px solid var(--rule);color:var(--ink);padding:13px 16px;font-family:'Jost',sans-serif;font-size:13px;font-weight:300;outline:none;transition:border-color .2s;width:100%;resize:none;}
+.form-input:focus,.form-textarea:focus{border-color:var(--bronze);}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text-dim);font-size:12px;}
+.form-textarea{height:96px;}
+.form-submit{padding:15px 36px;background:var(--bronze);color:var(--cream);font-family:'Jost',sans-serif;font-size:9px;font-weight:400;letter-spacing:3.5px;text-transform:uppercase;border:none;cursor:pointer;transition:.3s;align-self:flex-start;display:flex;align-items:center;gap:10px;}
+.form-submit:hover{background:var(--terra);transform:translateY(-1px);}
+
+/* ── FOOTER ── */
+footer{background:var(--ink-mid);padding:28px 72px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(160,112,58,.1);}
+footer p{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(247,242,234,.3);}
+.footer-mark{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;letter-spacing:4px;color:var(--bronze);opacity:.6;}
+.footer-status{display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(160,112,58,.6);}
+.footer-status::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--bronze);animation:pulse 2.5s infinite;}
+
+/* ── DIVIDERS ── */
+.thin-rule{height:1px;background:var(--rule);}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.7)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  nav{padding:0 24px;}
+  .nav-links{display:none;}
+  .hero{grid-template-columns:1fr;}
+  .hero-right{height:60vw;}
+  .hero-left{padding:56px 24px;}
+  .cred-strip{padding:0 24px;flex-wrap:wrap;}
+  .cred-cell{border-right:none;border-bottom:1px solid rgba(160,112,58,.12);padding:18px 0;flex-basis:50%;}
+  .trusted-strip{padding:24px;flex-direction:column;align-items:flex-start;gap:16px;}
+  .trusted-lbl{border-right:none;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:10px;width:100%;}
+  .trusted-names{flex-wrap:wrap;}
+  .tname{flex-basis:50%;border-right:none;border-bottom:1px solid var(--rule);padding:14px 0;text-align:left;}
+  .s{padding:64px 24px;}
+  .why-layout,.about-layout,.cert-header-row{grid-template-columns:1fr;gap:40px;}
+  .why-sticky{position:static;}
+  .why-cards{grid-template-columns:1fr;}
+  .cert-grid{grid-template-columns:1fr 1fr;}
+  .exp-item{grid-template-columns:1fr;gap:12px;}
+  .achieve-grid{grid-template-columns:1fr;}
+  .achieve-card:first-child{grid-column:span 1;}
+  .testi-grid{grid-template-columns:1fr;gap:40px;}
+  .contact-wrap{grid-template-columns:1fr;}
+  .contact-left{padding:64px 24px;}
+  .contact-right{padding:64px 24px;}
+  footer{padding:24px;flex-direction:column;gap:10px;text-align:center;}
+  .hero-footer-meta{grid-template-columns:1fr;}
+  .hf-item+.hf-item{border-left:none;border-top:1px solid var(--rule);padding-left:0;padding-top:16px;margin-top:16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-wordmark">Marvin <span>Banda</span></a>
+  <ul class="nav-links">
+    <li><a href="#why">Value</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Career</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-avail"><div class="nav-dot"></div>Available</div>
+    <a href="Marvin_Banda_CV.pdf" download="Marvin_Banda_CV.pdf" class="nav-cv">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download CV
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div>
+      <div class="hero-overline">Tax Manager · Lusaka, Zambia · 2025</div>
+      <div class="hero-name-block">
+        <h1 class="hero-name">Marvin<br><em>Banda</em></h1>
+        <div class="hero-rule-line"></div>
+        <div class="hero-title">ZICA Certified Professional · MBA Finance (Ongoing)</div>
+      </div>
+      <p class="hero-desc">Seasoned tax professional with a decade of experience protecting company value through expert negotiation, rigorous compliance, and strategic planning — trusted by Zambia's leading multinationals.</p>
+      <div class="hero-actions">
+        <a href="Marvin_Banda_CV.pdf" download="Marvin_Banda_CV.pdf" class="btn-bronze">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download CV
+        </a>
+        <a href="#contact" class="btn-ghost">Get In Touch →</a>
+      </div>
+    </div>
+    <div class="hero-footer-meta">
+      <div class="hf-item">
+        <div class="hf-label">Current Role</div>
+        <div class="hf-val">Tax Manager, Zambian Breweries</div>
+      </div>
+      <div class="hf-item">
+        <div class="hf-label">Certification</div>
+        <div class="hf-val">ZICA · No. A010307</div>
+      </div>
+      <div class="hf-item">
+        <div class="hf-label">Status</div>
+        <div class="hf-val" style="color:var(--terra);">Open to Opportunities</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <img src="marvinb.jpg" alt="Marvin Banda" class="hero-photo"
+      onerror="this.outerHTML='<div class=\'hero-photo-placeholder\'><svg width=\'60\' height=\'60\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'rgba(160,112,58,0.3)\' stroke-width=\'1\'><path d=\'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\'/><circle cx=\'12\' cy=\'7\' r=\'4\'/></svg><span>marvinb.jpg</span></div>'">
+    <div class="hero-photo-overlay"></div>
+    <div class="hero-photo-caption">
+      <div class="hero-cap-stat">10+</div>
+      <div class="hero-cap-label">Years of Tax Excellence</div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-val">ZICA Professional</div>
+      <div class="hero-badge-label">Membership A010307</div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<div class="cred-strip">
+  <div class="cred-cell">
+    <div class="cred-cell-label">Current Employer</div>
+    <div class="cred-cell-val">Zambian Breweries</div>
+  </div>
+  <div class="cred-cell">
+    <div class="cred-cell-label">Certification</div>
+    <div class="cred-cell-val">ZICA Professional</div>
+  </div>
+  <div class="cred-cell">
+    <div class="cred-cell-label">Membership</div>
+    <div class="cred-cell-val">No. A010307</div>
+  </div>
+  <div class="cred-cell">
+    <div class="cred-cell-label">Experience</div>
+    <div class="cred-cell-val">10+ Years</div>
+  </div>
+  <div class="cred-cell">
+    <div class="cred-cell-label">Status</div>
+    <div class="cred-cell-val" style="color:#c49060;">● Available</div>
+  </div>
+</div>
+
+<!-- TRUSTED BY -->
+<div class="trusted-strip">
+  <div class="trusted-lbl">Trusted By</div>
+  <div class="trusted-names">
+    <div class="tname">
+      <img src="zb-logo.png" alt="Zambian Breweries" onerror="this.outerHTML='Zambian Breweries'">
+    </div>
+    <div class="tname">FQM Trident</div>
+    <div class="tname">Dangote Cement</div>
+    <div class="tname">Zambia Revenue Authority</div>
+    <div class="tname">Zanaco</div>
+  </div>
+</div>
+
+<div class="thin-rule"></div>
+
+<!-- WHY HIRE ME -->
+<section class="s" id="why">
+  <div class="why-layout">
+    <div class="why-sticky">
+      <div class="eyebrow">Value Proposition</div>
+      <h2 class="section-title">Why<br>Hire <em>Me.</em></h2>
+      <p class="why-intro">A rare combination of public-sector insight and private-sector performance — protecting company value through precision, strategy, and negotiation.</p>
+    </div>
+    <div class="why-cards">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <div class="why-card-title">Proven Negotiator</div>
+        <p class="why-card-body">Documented track record protecting company value — including a <strong>100% WHT reduction</strong> (K9M) and a <strong>95% customs reduction</strong> (USD 19M). I don't just file returns; I fight for outcomes.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <div class="why-card-title">Both Sides of the Table</div>
+        <p class="why-card-body">Having worked inside <strong>ZRA as an auditor</strong> and in the private sector as a tax manager, I understand exactly how the revenue authority thinks — giving employers a strategic edge in every audit.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <div class="why-card-title">Multinational Experience</div>
+        <p class="why-card-body">Hands-on experience with <strong>transfer pricing, OECD standards, double tax treaties,</strong> and cross-border tax at FQM Trident and Dangote Cement — uncommon expertise in Zambia.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <div class="why-card-title">Tech-Enabled Compliance</div>
+        <p class="why-card-body">Proficient in <strong>SAP, Asycuda World, ZRA Tax Online,</strong> and QuickBooks. I build dashboards and automated tools that reduce leakage and give finance teams real-time tax visibility.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="thin-rule"></div>
+
+<!-- ABOUT -->
+<section class="s tinted" id="about">
+  <div class="about-layout">
+    <div>
+      <div class="eyebrow">Profile</div>
+      <h2 class="section-title" style="margin-bottom:32px;">About <em>Me.</em></h2>
+      <p class="about-body">
+        I am a <strong>ZICA-certified Tax Manager</strong> currently leading tax at Zambian Breweries, with a decade-long track record across public and private sectors. My career spans <strong>FQM Trident, Dangote Cement Zambia,</strong> and the <strong>Zambia Revenue Authority</strong> — giving me a uniquely rounded view on tax compliance, planning, and audit from both sides.
+        <br><br>
+        I specialise in corporate tax, transfer pricing, customs compliance, VAT, and excise duty — with a proven ability to protect company value through negotiation, planning, and rigorous audit management. Currently deepening my academic grounding through an <strong>MBA in Finance at ZCAS University.</strong>
+      </p>
+      <div class="about-stats">
+        <div class="astat"><div class="astat-num">10+</div><div class="astat-lbl">Years Experience</div></div>
+        <div class="astat"><div class="astat-num">4</div><div class="astat-lbl">Industry Awards</div></div>
+        <div class="astat"><div class="astat-num">6</div><div class="astat-lbl">Employers</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="exp-tags-wrap">
+        <div class="exp-tags-title">Areas of Expertise</div>
+        <div class="exp-tags">
+          <div class="etag">Corporate Tax &amp; IFRS</div>
+          <div class="etag">Transfer Pricing (OECD)</div>
+          <div class="etag">VAT &amp; Excise Duty</div>
+          <div class="etag">Customs &amp; Import Duties</div>
+          <div class="etag">ZRA Audit Management</div>
+          <div class="etag">SAP &amp; Asycuda World</div>
+          <div class="etag">Tax Planning &amp; Strategy</div>
+          <div class="etag">Risk &amp; Internal Controls</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="thin-rule"></div>
+
+<!-- CERTIFICATIONS -->
+<section class="s" id="certs">
+  <div class="cert-header-row">
+    <div>
+      <div class="eyebrow">Qualifications</div>
+      <h2 class="section-title">Certifications &amp;<br><em>Education</em></h2>
+    </div>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:300;line-height:1.8;color:var(--text-mid);font-style:italic;align-self:end;">A robust foundation spanning chartered accountancy, taxation, and international finance — continuously deepened through global institutions.</p>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card"><div class="cert-card-icon">🎓</div><div class="cert-card-name">MBA Finance</div><div class="cert-card-org">ZCAS University</div><div class="cert-card-year">2025 — Ongoing</div></div>
+    <div class="cert-card"><div class="cert-card-icon">📜</div><div class="cert-card-name">ZICA Professional</div><div class="cert-card-org">Zambia Institute of Chartered Accountants</div><div class="cert-card-year">2016</div></div>
+    <div class="cert-card"><div class="cert-card-icon">📋</div><div class="cert-card-name">Diploma in Taxation</div><div class="cert-card-org">Zambia Institute of Chartered Accountants</div><div class="cert-card-year">2018</div></div>
+    <div class="cert-card"><div class="cert-card-icon">🌍</div><div class="cert-card-name">Transfer Pricing — eLearning</div><div class="cert-card-org">World Bank Group</div><div class="cert-card-year">2024</div></div>
+    <div class="cert-card"><div class="cert-card-icon">⚖️</div><div class="cert-card-name">Introduction to Transfer Pricing</div><div class="cert-card-org">OECD</div><div class="cert-card-year">2024</div></div>
+    <div class="cert-card"><div class="cert-card-icon">🖥️</div><div class="cert-card-name">Information Technology</div><div class="cert-card-org">Short Course</div><div class="cert-card-year">—</div></div>
+    <div class="cert-card"><div class="cert-card-icon">📦</div><div class="cert-card-name">ZRA Customs Course</div><div class="cert-card-org">Zambia Revenue Authority</div><div class="cert-card-year">—</div></div>
+    <div class="cert-card"><div class="cert-card-icon">💼</div><div class="cert-card-name">ZRA PAYE Course</div><div class="cert-card-org">Zambia Revenue Authority</div><div class="cert-card-year">—</div></div>
+  </div>
+</section>
+
+<div class="thin-rule"></div>
+
+<!-- EXPERIENCE -->
+<section class="s tinted" id="experience">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;padding-bottom:24px;border-bottom:1px solid var(--rule);">
+    <div><div class="eyebrow">Career History</div><h2 class="section-title">Experience</h2></div>
+    <span style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--bronze);opacity:.6;">06 Roles</span>
+  </div>
+  <div class="exp-list">
+    <div class="exp-item">
+      <div class="exp-left-col">
+        <div class="exp-period">01/2025 — Present</div>
+        <div class="exp-company">Zambian Breweries</div>
+        <div class="exp-loc">Lusaka, Zambia</div>
+      </div>
+      <div class="exp-right-col">
+        <div class="exp-role">Tax Manager</div>
+        <p class="exp-desc">Filing all statutory tax returns (VAT, Corporate Tax, WHT, PAYE, Excise Duty, NAPSA, NHIMA). Leading ZRA tax audits, defending tax positions, and overseeing customs duty compliance and transfer pricing per OECD standards. Mentoring tax staff and running cross-departmental training sessions.</p>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-left-col">
+        <div class="exp-period">05/2023 — 12/2024</div>
+        <div class="exp-company">FQM Trident Ltd</div>
+        <div class="exp-loc">Kalumbila, Zambia</div>
+      </div>
+      <div class="exp-right-col">
+        <div class="exp-role">Taxation Officer</div>
+        <p class="exp-desc">Managed Income Tax, Transfer Pricing, WHT, import/export duties, and MRT. Prepared monthly EPTF reports to the Bank of Zambia. Reviewed HS code applications including SADC entries. Approved Asycuda World customs transactions and streamlined ZRA credibility audits.</p>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-left-col">
+        <div class="exp-period">10/2021 — 04/2023</div>
+        <div class="exp-company">Dangote Cement Zambia</div>
+        <div class="exp-loc">Ndola, Zambia</div>
+      </div>
+      <div class="exp-right-col">
+        <div class="exp-role">Tax Accountant</div>
+        <p class="exp-desc">Developed the Group Tax Policy Framework and minimised income tax exposure. Advised on double tax treaties, cross-border investments, and fiscal incentives. Ensured timely filing of PAYE, VAT, WHT, Excise Duty, Mineral Royalty, NAPSA, and NHIMA. Coordinated regulatory audits and provided management with impact analyses.</p>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-left-col">
+        <div class="exp-period">08/2018 — 09/2021</div>
+        <div class="exp-company">Zambia Revenue Authority</div>
+        <div class="exp-loc">Lusaka, Zambia</div>
+      </div>
+      <div class="exp-right-col">
+        <div class="exp-role">Asst. Tax Inspector — Audit</div>
+        <p class="exp-desc">Conducted comprehensive tax audits across all tax types with on-site evaluations. Interpreted and applied tax legislation, compiled audit reports, mentored junior auditors, and investigated fraud cases. Developed process improvement strategies within the audit function.</p>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-left-col">
+        <div class="exp-period">05/2015 — 11/2017</div>
+        <div class="exp-company">Zambia Revenue Authority</div>
+        <div class="exp-loc">Katima Mulilo, Zambia</div>
+      </div>
+      <div class="exp-right-col">
+        <div class="exp-role">Asst. Customs Officer</div>
+        <p class="exp-desc">Conducted physical inspections for valuation and classification using XRF machines. Managed customs import/export documentation, bonded warehouse inspections, and state warehouse inventory.</p>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-left-col">
+        <div class="exp-period">01/2013 — 06/2015</div>
+        <div class="exp-company">Zanaco</div>
+        <div class="exp-loc">Mansa, Zambia</div>
+      </div>
+      <div class="exp-right-col">
+        <div class="exp-role">Back-Office Teller</div>
+        <p class="exp-desc">Managed customer financial transactions, account reconciliations, and ATM GL accounts. Processed account openings, savings plans, and loan applications. Conducted regular transaction audits.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="thin-rule"></div>
+
+<!-- ACHIEVEMENTS -->
+<section class="s" id="achievements">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;padding-bottom:20px;border-bottom:1px solid var(--rule);">
+    <div><div class="eyebrow">Track Record</div><h2 class="section-title">Key Achievements</h2></div>
+    <span style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--bronze);opacity:.6;">05 Highlights</span>
+  </div>
+  <div class="achieve-grid">
+    <div class="achieve-card">
+      <div class="achieve-num">100%</div>
+      <div class="achieve-title">WHT Assessment Reduction</div>
+      <p class="achieve-body">Negotiated a complete reduction of a K9 million Withholding Tax assessment for Dangote Cement Zambia through exceptional expertise in tax negotiation and compliance.</p>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-num">95%</div>
+      <div class="achieve-title">Customs Assessment Reduction</div>
+      <p class="achieve-body">Achieved a 95% reduction on a USD 19 million customs tax assessment for FQM Trident, showcasing deep expertise in customs compliance and strategic negotiation.</p>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-num">AEO</div>
+      <div class="achieve-title">Authorised Economic Operator</div>
+      <p class="achieve-body">Secured AEO designation for FQM Trident, optimising customs operations and materially reducing ongoing compliance costs.</p>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-num">70%+</div>
+      <div class="achieve-title">Clearance Time Reduction</div>
+      <p class="achieve-body">Facilitated KTDC's inclusion in the CACP programme, reducing customs clearance times by over 70% through streamlined processes.</p>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-num">◆</div>
+      <div class="achieve-title">Compliance Dashboard &amp; WHT Fix</div>
+      <p class="achieve-body">Built an IT-integrated WHT reporting solution and a centralised tax obligations dashboard to improve cash flow and accelerate VAT refund processing.</p>
+    </div>
+  </div>
+</section>
+
+<div class="thin-rule"></div>
+
+<!-- TESTIMONIALS -->
+<section class="s tinted" id="testimonials">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;padding-bottom:20px;border-bottom:1px solid var(--rule);">
+    <div><div class="eyebrow">Recommendations</div><h2 class="section-title">What Others <em>Say.</em></h2></div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-mark">"</div>
+      <p class="testi-quote">"Marvin's deep knowledge of ZRA processes and his ability to negotiate complex tax assessments saved the company millions. His calm, methodical approach under pressure is exceptional."</p>
+      <div class="testi-line"></div>
+      <div class="testi-name">Brian Mulendema</div>
+      <div class="testi-role">Collector — Zambia Revenue Authority</div>
+      <div class="testi-ref">Reference available upon request · +260 977 449000</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-mark">"</div>
+      <p class="testi-quote">"A rare professional who combines technical tax expertise with genuine strategic thinking. Marvin consistently delivered beyond expectations and built a strong compliance culture across our teams."</p>
+      <div class="testi-line"></div>
+      <div class="testi-name">Kaunda Salimu</div>
+      <div class="testi-role">Online Training Manager — Northrise University</div>
+      <div class="testi-ref">Reference available upon request · +260 978 553461</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-mark">"</div>
+      <p class="testi-quote">"Marvin brings integrity, precision, and a proactive mindset to everything he does. His financial acumen and attention to compliance made a real difference to our operations."</p>
+      <div class="testi-line"></div>
+      <div class="testi-name">Vincent Sichilima</div>
+      <div class="testi-role">Branch Manager — Zanaco</div>
+      <div class="testi-ref">Reference available upon request · +260 955 625080</div>
+    </div>
+  </div>
+</section>
+
+<div class="thin-rule"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <div>
+        <div class="eyebrow" style="color:var(--bronze-light);">Get In Touch</div>
+        <h2 class="contact-heading">Open to<br><em>Opportunities</em></h2>
+        <p class="contact-sub">Available for senior tax roles, consultancy engagements, and strategic advisory. Based in Lusaka — open to opportunities across Zambia and beyond.</p>
+      </div>
+      <div class="contact-links-wrap">
+        <a href="mailto:Bandamarvin1@gmail.com" class="cli">
+          <div><span class="cli-lbl">Email</span><span class="cli-val">Bandamarvin1@gmail.com</span></div>
+          <span class="cli-arr">→</span>
+        </a>
+        <a href="tel:+260967199838" class="cli">
+          <div><span class="cli-lbl">Phone</span><span class="cli-val">+260 967 199 838</span></div>
+          <span class="cli-arr">→</span>
+        </a>
+        <a href="https://www.linkedin.com/in/marvin-banda-91728762" target="_blank" class="cli">
+          <div><span class="cli-lbl">LinkedIn</span><span class="cli-val">Marvin Banda</span></div>
+          <span class="cli-arr">→</span>
+        </a>
+        <a href="Marvin_Banda_CV.pdf" download="Marvin_Banda_CV.pdf" class="cli">
+          <div><span class="cli-lbl">Curriculum Vitae</span><span class="cli-val">Download Full CV (PDF)</span></div>
+          <span class="cli-arr">↓</span>
+        </a>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="form-eyebrow">Send a Message</div>
+      <form class="contact-form" action="https://formspree.io/f/mpqyrorw" method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" name="name" class="form-input" placeholder="Full name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Organisation</label>
+            <input type="text" name="organisation" class="form-input" placeholder="Company / Institution">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" name="email" class="form-input" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <input type="text" name="subject" class="form-input" placeholder="e.g. Senior Tax Manager Role">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea name="message" class="form-textarea" placeholder="Tell me about the opportunity..." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">
+          Send Message
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Marvin Banda — Tax Manager</p>
+  <div class="footer-mark">MB</div>
+  <div class="footer-status">ZICA Member · A010307 · Libala South, Lusaka</div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+  },{threshold:.07});
+  document.querySelectorAll('.exp-item,.achieve-card,.cert-card,.testi-card').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
